@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Header from "./components/header";
+import HomePage from "./components/homePage";
+import SearchResults from "./components/searchResults";
+import { ThemeProvider } from "styled-components";
+import { darkTheme, lightTheme } from "./theme";
+import GlobalStyle from "./theme/globalStyles";
+
 
 function App() {
+  const[isDarkMode, setIsDarkMode] = useState(false) 
+
+  const toggleTheme = () => setIsDarkMode(!isDarkMode) // funcion para definir modo noche y dia
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={isDarkMode ? darkTheme : lightTheme}>
+    <GlobalStyle />
+        <Header switchTheme={toggleTheme} />
+        <HomePage />
+        <SearchResults />
+    </ThemeProvider>
   );
 }
 
